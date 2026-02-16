@@ -32,7 +32,7 @@ return new class extends Migration
             $table->text('address')->nullable()->comment('Student\'s home address');
             $table->boolean('is_active')->default(true)->comment('Whether the student is currently active in the system');
             $table->timestamps();
-            
+
             // Add indexes for common queries
             $table->index(['is_active']);
             $table->index(['grade_level']);

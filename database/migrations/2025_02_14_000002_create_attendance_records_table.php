@@ -31,10 +31,10 @@ return new class extends Migration
                   ->comment('Attendance status for the day');
             $table->text('notes')->nullable()->comment('Additional notes about attendance');
             $table->timestamps();
-            
+
             // Ensure unique constraint to prevent duplicate records for same student on same date
             $table->unique(['student_id', 'date'], 'unique_student_date');
-            
+
             // Add indexes for common queries
             $table->index(['date']);
             $table->index(['status']);

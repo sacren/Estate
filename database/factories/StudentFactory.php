@@ -29,15 +29,15 @@ class StudentFactory extends Factory
     {
         $firstName = $this->faker->firstName();
         $lastName = $this->faker->lastName();
-        
+
         return [
             'student_id' => $this->faker->unique()->bothify('STU####'),
             'first_name' => $firstName,
             'last_name' => $lastName,
             'date_of_birth' => $this->faker->dateTimeBetween('-18 years', '-5 years')->format('Y-m-d'),
             'grade_level' => $this->faker->randomElement([
-                'Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 
-                'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 
+                'Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4',
+                'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9',
                 'Grade 10', 'Grade 11', 'Grade 12'
             ]),
             'section' => $this->faker->randomElement(['A', 'B', 'C', 'D', 'E', null]),
