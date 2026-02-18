@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\AttendanceStatus;
 use App\Models\AttendanceRecord;
 use App\Models\Student;
 use Carbon\Carbon;
@@ -92,16 +93,17 @@ class AttendanceRecordSeeder extends Seeder
 
             if (!$existingRecord) {
                 // Create attendance record with weighted probability
+                $status = $this->getRandomStatus();
                 $attendanceRecord = AttendanceRecord::factory()->create([
                     'student_id' => $student->id,
                     'date' => $date,
-                    'status' => $this->getRandomStatus(),
+                    'status' => $status,
                 ]);
 
                 // Add notes for some records to make data more realistic
-                if (in_array($attendanceRecord->status, ['absent', 'late', 'excused'])) {
+                if (in_array($status, [AttendanceStatus::ABSENT, AttendanceStatus::LATE, AttendanceStatus::EXCUSED])) {
                     $attendanceRecord->update([
-                        'notes' => $this->getRandomNote($attendanceRecord->status)
+                        'notes' => $this->getRandomNote($status)
                     ]);
                 }
             }
@@ -112,78 +114,64 @@ class AttendanceRecordSeeder extends Seeder
      * Get a random attendance status with weighted probability.
      * More likely to be present than other statuses.
      *
-     * @return string
+     * @return AttendanceStatus
      */
-    private function getRandomStatus()
+    private function getRandomStatus(): AttendanceStatus
     {
         // Weighted probabilities for more realistic attendance patterns
-        $statuses = [
-            'present' => 75,    // 75% chance
-            'absent' => 15,     // 15% chance
-            'late' => 8,        // 8% chance
-            'excused' => 2,     // 2% chance
-        ];
-
         $rand = rand(1, 100);
-        $current = 0;
 
-        foreach ($statuses as $status => $weight) {
-            $current += $weight;
-            if ($rand <= $current) {
-                return $status;
-            }
+        if ($rand <= 75) {
+            return AttendanceStatus::PRESENT;
+        } elseif ($rand <= 90) {
+            return AttendanceStatus::ABSENT;
+        } elseif ($rand <= 98) {
+            return AttendanceStatus::LATE;
+        } else {
+            return AttendanceStatus::EXCUSED;
         }
-
-        return 'present'; // fallback
     }
 
     /**
      * Generate a random note based on the attendance status.
      *
-     * @param string $status The attendance status
+     * @param AttendanceStatus $status The attendance status
      * @return string|null
      */
-    private function getRandomNote($status)
+    private function getRandomNote(AttendanceStatus $status): ?string
     {
-        switch ($status) {
-            case 'absent':
-                $notes = [
-                    'Sick with flu',
-                    'Family emergency',
-                    'Doctor appointment',
-                    'Personal reasons',
-                    'Quarantine due to illness',
-                    'Family vacation',
-                    'Religious observance',
-                    'Transportation issues'
-                ];
-                break;
-            case 'late':
-                $notes = [
-                    'Traffic delay',
-                    'Missed bus',
-                    'Family emergency',
-                    'Overslept',
-                    'Weather conditions',
-                    'Doctor appointment running late',
-                    'Family responsibilities'
-                ];
-                break;
-            case 'excused':
-                $notes = [
-                    'Pre-approved absence',
-                    'School event',
-                    'Medical appointment',
-                    'Family vacation',
-                    'Religious observance',
-                    'Court appearance',
-                    'Family emergency'
-                ];
-                break;
-            default:
-                return null;
-        }
+        $notes = match ($status) {
+            AttendanceStatus::ABSENT => [
+                'Sick with flu',
+                'Family emergency',
+                'Doctor appointment',
+                'Personal reasons',
+                'Quarantine due to illness',
+                'Family vacation',
+                'Religious observance',
+                'Transportation issues'
+            ],
+            AttendanceStatus::LATE => [
+                'Traffic delay',
+                'Missed bus',
+                'Family emergency',
+                'Overslept',
+                'Weather conditions',
+                'Doctor appointment running late',
+                'Family responsibilities'
+            ],
+            AttendanceStatus::EXCUSED => [
+                'Pre-approved absence',
+                'School event',
+                'Medical appointment',
+                'Family vacation',
+                'Religious observance',
+                'Court appearance',
+                'Family emergency'
+            ],
+            default => null
+        };
 
-        return $notes[array_rand($notes)];
+        return $notes ? $notes[array_rand($notes)] : null;
     }
 }
