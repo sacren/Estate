@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { BookOpen, Folder, LayoutGrid } from 'lucide-vue-next';
+import { BookOpen, Calendar, FileText, Folder, LayoutGrid, Users } from 'lucide-vue-next';
 import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
@@ -22,6 +22,21 @@ const mainNavItems: NavItem[] = [
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Students',
+        href: '/students',
+        icon: Users,
+    },
+    {
+        title: 'Attendance',
+        href: '/attendance/mark',
+        icon: Calendar,
+    },
+    {
+        title: 'Reports',
+        href: '/attendance/report',
+        icon: FileText,
     },
 ];
 
