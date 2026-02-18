@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\AttendanceStatus;
 use App\Models\AttendanceRecord;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -29,7 +30,7 @@ class AttendanceRecordFactory extends Factory
     {
         return [
             'date' => $this->faker->date('Y-m-d', 'now'),
-            'status' => $this->faker->randomElement(['present', 'absent', 'late', 'excused']),
+            'status' => $this->faker->randomElement(AttendanceStatus::cases()),
             'notes' => $this->faker->optional(0.15)->sentence(), // 15% chance of having notes
         ];
     }
@@ -43,7 +44,7 @@ class AttendanceRecordFactory extends Factory
     {
         return $this->state(function (array $attributes) {
             return [
-                'status' => 'present',
+                'status' => AttendanceStatus::PRESENT,
             ];
         });
     }
@@ -57,7 +58,7 @@ class AttendanceRecordFactory extends Factory
     {
         return $this->state(function (array $attributes) {
             return [
-                'status' => 'absent',
+                'status' => AttendanceStatus::ABSENT,
             ];
         });
     }
@@ -71,7 +72,7 @@ class AttendanceRecordFactory extends Factory
     {
         return $this->state(function (array $attributes) {
             return [
-                'status' => 'late',
+                'status' => AttendanceStatus::LATE,
             ];
         });
     }
@@ -85,7 +86,7 @@ class AttendanceRecordFactory extends Factory
     {
         return $this->state(function (array $attributes) {
             return [
-                'status' => 'excused',
+                'status' => AttendanceStatus::EXCUSED,
             ];
         });
     }
