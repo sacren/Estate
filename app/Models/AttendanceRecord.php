@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\AttendanceStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -31,7 +32,8 @@ class AttendanceRecord extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        'date' => 'date'
+        'date' => 'date',
+        'status' => AttendanceStatus::class,
     ];
 
     /**
