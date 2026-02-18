@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link, router, Head } from '@inertiajs/vue3';
-import { ref, computed } from 'vue';
+import { ref } from 'vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem, type Student, type PaginatedData } from '@/types';
 import { Button } from '@/components/ui/button';
@@ -24,6 +24,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Search, UserPlus, Eye, Pencil, Trash2 } from 'lucide-vue-next';
 import { cn } from '@/lib/utils';
+import { route } from '@/routes';
 
 interface Props {
     students: PaginatedData<Student>;
@@ -42,7 +43,7 @@ const props = defineProps<Props>();
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Students',
-        href: '/students',
+        href: route('students.index'),
     },
 ];
 
@@ -85,7 +86,7 @@ function getStatusBadgeVariant(isActive: boolean): 'default' | 'secondary' {
     return isActive ? 'default' : 'secondary';
 }
 
-const statusLabels = {
+const statusLabels: Record<string, string> = {
     true: 'Active',
     false: 'Inactive',
 };
