@@ -16,16 +16,15 @@ class StudentController extends Controller
     /**
      * Display a listing of students with optional filters.
      *
-     * @param StudentRequest $request
      * @return Response
      */
-    public function index(StudentRequest $request): Response
+    public function index(): Response
     {
         $query = Student::query()->with('attendanceRecords');
 
         // Apply search filter
-        if ($request->filled('search')) {
-            $search = $request->search;
+        $search = request('search');
+        if ($search) {
             $query->where(function ($q) use ($search) {
                 $q->where('first_name', 'ilike', "%{$search}%")
                     ->orWhere('last_name', 'ilike', "%{$search}%")
@@ -35,18 +34,18 @@ class StudentController extends Controller
         }
 
         // Apply grade level filter
-        if ($request->filled('grade_level')) {
-            $query->where('grade_level', $request->grade_level);
+        if (request()->filled('grade_level')) {
+            $query->where('grade_level', request('grade_level'));
         }
 
         // Apply section filter
-        if ($request->filled('section')) {
-            $query->where('section', $request->section);
+        if (request()->filled('section')) {
+            $query->where('section', request('section'));
         }
 
         // Apply active status filter
-        if ($request->has('is_active')) {
-            $query->where('is_active', $request->boolean('is_active'));
+        if (request()->has('is_active')) {
+            $query->where('is_active', request()->boolean('is_active'));
         }
 
         // Get distinct grade levels and sections for filters
@@ -62,10 +61,10 @@ class StudentController extends Controller
         return Inertia::render('students/Index', [
             'students' => $students,
             'filters' => [
-                'search' => $request->search,
-                'grade_level' => $request->grade_level,
-                'section' => $request->section,
-                'is_active' => $request->boolean('is_active'),
+                'search' => request('search'),
+                'grade_level' => request('grade_level'),
+                'section' => request('section'),
+                'is_active' => request()->boolean('is_active'),
             ],
             'gradeLevels' => $gradeLevels,
             'sections' => $sections,

@@ -25,8 +25,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('attendance/mark', [AttendanceController::class, 'create'])->name('attendance.create');
     Route::post('attendance/mark', [AttendanceController::class, 'store'])->name('attendance.store');
-    Route::get('attendance/{date}', [AttendanceController::class, 'show'])->name('attendance.show');
     Route::get('attendance/report', [AttendanceController::class, 'report'])->name('attendance.report');
+    Route::get('attendance/{date}', [AttendanceController::class, 'show'])->name('attendance.show');
 });
 
 require __DIR__.'/settings.php';

@@ -96,8 +96,11 @@ class AttendanceController extends Controller
         // Get attendance records for the date with student info
         $attendanceRecords = AttendanceRecord::where('date', $selectedDate->toDateString())
             ->with('student')
-            ->orderBy('student.last_name')
-            ->get();
+            ->get()
+            ->sortBy(function ($record) {
+                return $record->student->last_name;
+            })
+            ->values();
 
         // Calculate summary statistics
         $totalStudents = Student::where('is_active', true)->count();
