@@ -13,8 +13,6 @@ class StudentRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
     public function authorize(): bool
     {
@@ -99,15 +97,13 @@ class StudentRequest extends FormRequest
     /**
      * Handle passed validation.
      * Add default values for optional fields.
-     *
-     * @return array
      */
     public function validated($key = null, $default = null): array
     {
         $validated = parent::validated($key, $default);
 
         // Set default value for is_active if not provided
-        if (!isset($validated['is_active'])) {
+        if (! isset($validated['is_active'])) {
             $validated['is_active'] = true;
         }
 

@@ -19,9 +19,6 @@ class AttendanceController extends Controller
 {
     /**
      * Show the form for marking attendance on a specific date.
-     *
-     * @param string|null $date
-     * @return Response
      */
     public function create(?string $date = null): Response
     {
@@ -54,9 +51,6 @@ class AttendanceController extends Controller
 
     /**
      * Store attendance records for multiple students.
-     *
-     * @param AttendanceMarkRequest $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(AttendanceMarkRequest $request): \Illuminate\Http\RedirectResponse
     {
@@ -80,14 +74,11 @@ class AttendanceController extends Controller
 
         return redirect()
             ->route('attendance.show', ['date' => $date])
-            ->with('success', 'Attendance saved successfully for ' . count($attendanceData) . ' students.');
+            ->with('success', 'Attendance saved successfully for '.count($attendanceData).' students.');
     }
 
     /**
      * Display attendance records for a specific date.
-     *
-     * @param string $date
-     * @return Response
      */
     public function show(string $date): Response
     {
@@ -134,9 +125,6 @@ class AttendanceController extends Controller
 
     /**
      * Generate attendance report with filters.
-     *
-     * @param Request $request
-     * @return Response
      */
     public function report(Request $request): Response
     {
@@ -163,7 +151,7 @@ class AttendanceController extends Controller
 
         // Apply student search
         if ($request->filled('student_id')) {
-            $query->where('student_id', 'ilike', '%' . $request->student_id . '%');
+            $query->where('student_id', 'ilike', '%'.$request->student_id.'%');
         }
 
         $students = $query->orderBy('grade_level')

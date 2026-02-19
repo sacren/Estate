@@ -15,8 +15,6 @@ enum AttendanceStatus: string
 
     /**
      * Get the color associated with this status for UI display.
-     *
-     * @return string
      */
     public function color(): string
     {
@@ -30,8 +28,6 @@ enum AttendanceStatus: string
 
     /**
      * Get the label for display purposes.
-     *
-     * @return string
      */
     public function label(): string
     {
@@ -45,8 +41,6 @@ enum AttendanceStatus: string
 
     /**
      * Get all status options as an array for dropdowns.
-     *
-     * @return array
      */
     public static function asArray(): array
     {

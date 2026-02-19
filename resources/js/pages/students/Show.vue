@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { Link, Head } from '@inertiajs/vue3';
-import AppLayout from '@/layouts/AppLayout.vue';
-import { type BreadcrumbItem, type Student, type AttendanceStatistics } from '@/types';
+import { ArrowLeft, User, Mail, Phone, MapPin, Calendar } from 'lucide-vue-next';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -12,8 +11,9 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { ArrowLeft, User, Mail, Phone, MapPin, Calendar } from 'lucide-vue-next';
+import AppLayout from '@/layouts/AppLayout.vue';
 import { route } from '@/routes';
+import { type BreadcrumbItem, type Student, type AttendanceStatistics } from '@/types';
 
 interface Props {
     student: Student;

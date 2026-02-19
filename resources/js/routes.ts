@@ -3,6 +3,8 @@
  * Mirrors Laravel's route() helper functionality
  */
 
+import { router } from '@inertiajs/vue3';
+
 type RouteParams = Record<string, unknown> | string | number;
 
 const routes: Record<string, string> = {
@@ -40,8 +42,8 @@ export function dashboard(): string {
     return route('dashboard');
 }
 
-export function logout(): string {
-    return '/logout';
+export function logout(): void {
+    router.post('/logout');
 }
 
 export function login(): string {

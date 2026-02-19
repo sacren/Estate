@@ -28,7 +28,7 @@ class Student extends Model
         'email',
         'phone',
         'address',
-        'is_active'
+        'is_active',
     ];
 
     /**
@@ -38,7 +38,7 @@ class Student extends Model
      */
     protected $casts = [
         'date_of_birth' => 'date',
-        'is_active' => 'boolean'
+        'is_active' => 'boolean',
     ];
 
     /**
@@ -48,7 +48,7 @@ class Student extends Model
      */
     public function fullName()
     {
-        return $this->first_name . ' ' . $this->last_name;
+        return $this->first_name.' '.$this->last_name;
     }
 
     /**

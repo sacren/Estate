@@ -15,8 +15,6 @@ class StudentController extends Controller
 {
     /**
      * Display a listing of students with optional filters.
-     *
-     * @return Response
      */
     public function index(): Response
     {
@@ -73,9 +71,6 @@ class StudentController extends Controller
 
     /**
      * Display the specified student with attendance history.
-     *
-     * @param Student $student
-     * @return Response
      */
     public function show(Student $student): Response
     {
@@ -84,7 +79,7 @@ class StudentController extends Controller
             'attendanceRecords' => function ($query) {
                 $query->orderBy('date', 'desc')
                     ->limit(30);
-            }
+            },
         ]);
 
         // Calculate attendance statistics
@@ -113,8 +108,6 @@ class StudentController extends Controller
 
     /**
      * Show the form for creating a new student.
-     *
-     * @return Response
      */
     public function create(): Response
     {
@@ -129,9 +122,6 @@ class StudentController extends Controller
 
     /**
      * Store a newly created student in storage.
-     *
-     * @param StudentRequest $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(StudentRequest $request): \Illuminate\Http\RedirectResponse
     {
@@ -144,9 +134,6 @@ class StudentController extends Controller
 
     /**
      * Show the form for editing the specified student.
-     *
-     * @param Student $student
-     * @return Response
      */
     public function edit(Student $student): Response
     {
@@ -162,10 +149,6 @@ class StudentController extends Controller
 
     /**
      * Update the specified student in storage.
-     *
-     * @param StudentRequest $request
-     * @param Student $student
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function update(StudentRequest $request, Student $student): \Illuminate\Http\RedirectResponse
     {
@@ -178,9 +161,6 @@ class StudentController extends Controller
 
     /**
      * Remove the specified student from storage.
-     *
-     * @param Student $student
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function destroy(Student $student): \Illuminate\Http\RedirectResponse
     {
@@ -193,8 +173,6 @@ class StudentController extends Controller
 
     /**
      * Get default grade levels for dropdown options.
-     *
-     * @return array
      */
     private function getDefaultGradeLevels(): array
     {
@@ -208,8 +186,6 @@ class StudentController extends Controller
 
     /**
      * Get default sections for dropdown options.
-     *
-     * @return array
      */
     private function getDefaultSections(): array
     {

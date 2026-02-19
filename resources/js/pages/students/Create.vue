@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { route } from '@/routes';
 import { type BreadcrumbItem } from '@/types';
 import StudentForm from './StudentForm.vue';
-import { route } from '@/routes';
 
 interface Props {
     gradeLevels: string[];

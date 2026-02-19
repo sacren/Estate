@@ -108,7 +108,7 @@ class AttendanceRecordFactory extends Factory
     /**
      * Configure the factory to have a state for attendance on a specific date.
      *
-     * @param string $date Date in Y-m-d format
+     * @param  string  $date  Date in Y-m-d format
      * @return \Illuminate\Database\Eloquent\Factories\Factory
      */
     public function onDate(string $date)

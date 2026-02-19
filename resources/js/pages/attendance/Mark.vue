@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { Link, router, Head } from '@inertiajs/vue3';
+import { Calendar, Save, CheckCircle2, ChevronRight } from 'lucide-vue-next';
 import { ref } from 'vue';
-import AppLayout from '@/layouts/AppLayout.vue';
-import { type BreadcrumbItem, type Student, type AttendanceRecord, type AttendanceStatus as AttendanceStatusType } from '@/types';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Label } from '@/components/ui/label';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { Calendar, Save, CheckCircle2, ChevronRight } from 'lucide-vue-next';
+import { Label } from '@/components/ui/label';
+import AppLayout from '@/layouts/AppLayout.vue';
 import { route } from '@/routes';
+import { type BreadcrumbItem, type Student, type AttendanceRecord, type AttendanceStatus as AttendanceStatusType } from '@/types';
 
 interface Props {
     selectedDate: string;

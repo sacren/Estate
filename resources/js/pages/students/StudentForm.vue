@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { Link, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
-import { type StudentFormData } from '@/types';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
     Select,
     SelectContent,
@@ -14,6 +13,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { route } from '@/routes';
+import { type StudentFormData } from '@/types';
 
 interface Props {
     student?: StudentFormData;

@@ -42,8 +42,8 @@ class AttendanceRecordSeeder extends Seeder
     /**
      * Create attendance records for the past number of days.
      *
-     * @param \Illuminate\Database\Eloquent\Collection $students Collection of students
-     * @param int $days Number of past days to create records for
+     * @param  \Illuminate\Database\Eloquent\Collection  $students  Collection of students
+     * @param  int  $days  Number of past days to create records for
      * @return void
      */
     private function createAttendanceForPastDays($students, $days)
@@ -57,8 +57,8 @@ class AttendanceRecordSeeder extends Seeder
     /**
      * Create attendance records for the future number of days.
      *
-     * @param \Illuminate\Database\Eloquent\Collection $students Collection of students
-     * @param int $days Number of future days to create records for
+     * @param  \Illuminate\Database\Eloquent\Collection  $students  Collection of students
+     * @param  int  $days  Number of future days to create records for
      * @return void
      */
     private function createAttendanceForFutureDays($students, $days)
@@ -72,8 +72,8 @@ class AttendanceRecordSeeder extends Seeder
     /**
      * Create attendance records for all students on a specific date.
      *
-     * @param \Illuminate\Database\Eloquent\Collection $students Collection of students
-     * @param string $date Date in Y-m-d format
+     * @param  \Illuminate\Database\Eloquent\Collection  $students  Collection of students
+     * @param  string  $date  Date in Y-m-d format
      * @return void
      */
     private function createAttendanceForDate($students, $date)
@@ -91,7 +91,7 @@ class AttendanceRecordSeeder extends Seeder
                 ->where('date', $date)
                 ->first();
 
-            if (!$existingRecord) {
+            if (! $existingRecord) {
                 // Create attendance record with weighted probability
                 $status = $this->getRandomStatus();
                 $attendanceRecord = AttendanceRecord::factory()->create([
@@ -103,7 +103,7 @@ class AttendanceRecordSeeder extends Seeder
                 // Add notes for some records to make data more realistic
                 if (in_array($status, [AttendanceStatus::ABSENT, AttendanceStatus::LATE, AttendanceStatus::EXCUSED])) {
                     $attendanceRecord->update([
-                        'notes' => $this->getRandomNote($status)
+                        'notes' => $this->getRandomNote($status),
                     ]);
                 }
             }
@@ -113,8 +113,6 @@ class AttendanceRecordSeeder extends Seeder
     /**
      * Get a random attendance status with weighted probability.
      * More likely to be present than other statuses.
-     *
-     * @return AttendanceStatus
      */
     private function getRandomStatus(): AttendanceStatus
     {
@@ -135,8 +133,7 @@ class AttendanceRecordSeeder extends Seeder
     /**
      * Generate a random note based on the attendance status.
      *
-     * @param AttendanceStatus $status The attendance status
-     * @return string|null
+     * @param  AttendanceStatus  $status  The attendance status
      */
     private function getRandomNote(AttendanceStatus $status): ?string
     {
@@ -149,7 +146,7 @@ class AttendanceRecordSeeder extends Seeder
                 'Quarantine due to illness',
                 'Family vacation',
                 'Religious observance',
-                'Transportation issues'
+                'Transportation issues',
             ],
             AttendanceStatus::LATE => [
                 'Traffic delay',
@@ -158,7 +155,7 @@ class AttendanceRecordSeeder extends Seeder
                 'Overslept',
                 'Weather conditions',
                 'Doctor appointment running late',
-                'Family responsibilities'
+                'Family responsibilities',
             ],
             AttendanceStatus::EXCUSED => [
                 'Pre-approved absence',
@@ -167,7 +164,7 @@ class AttendanceRecordSeeder extends Seeder
                 'Family vacation',
                 'Religious observance',
                 'Court appearance',
-                'Family emergency'
+                'Family emergency',
             ],
             default => null
         };

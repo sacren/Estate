@@ -22,13 +22,13 @@ return new class extends Migration
         Schema::create('attendance_records', function (Blueprint $table) {
             $table->id();
             $table->foreignId('student_id')
-                  ->constrained()
-                  ->onDelete('cascade')
-                  ->comment('Reference to the student');
+                ->constrained()
+                ->onDelete('cascade')
+                ->comment('Reference to the student');
             $table->date('date')->comment('Date of the attendance record');
             $table->enum('status', ['present', 'absent', 'late', 'excused'])
-                  ->default('present')
-                  ->comment('Attendance status for the day');
+                ->default('present')
+                ->comment('Attendance status for the day');
             $table->text('notes')->nullable()->comment('Additional notes about attendance');
             $table->timestamps();
 

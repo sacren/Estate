@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { Link, Head } from '@inertiajs/vue3';
+import { Calendar, ChevronRight, Pencil } from 'lucide-vue-next';
 import { ref } from 'vue';
-import AppLayout from '@/layouts/AppLayout.vue';
-import { type BreadcrumbItem, type AttendanceRecord, type AttendanceSummary } from '@/types';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import {
     Table,
     TableBody,
@@ -14,9 +14,9 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { Calendar, ChevronRight, Pencil } from 'lucide-vue-next';
+import AppLayout from '@/layouts/AppLayout.vue';
 import { route } from '@/routes';
+import { type BreadcrumbItem, type AttendanceRecord, type AttendanceSummary } from '@/types';
 
 interface Props {
     selectedDate: string;

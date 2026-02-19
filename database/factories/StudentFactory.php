@@ -38,10 +38,10 @@ class StudentFactory extends Factory
             'grade_level' => $this->faker->randomElement([
                 'Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4',
                 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9',
-                'Grade 10', 'Grade 11', 'Grade 12'
+                'Grade 10', 'Grade 11', 'Grade 12',
             ]),
             'section' => $this->faker->randomElement(['A', 'B', 'C', 'D', 'E', null]),
-            'email' => strtolower($firstName . '.' . $lastName . '@example.com'),
+            'email' => strtolower($firstName.'.'.$lastName.'@example.com'),
             'phone' => $this->faker->phoneNumber(),
             'address' => $this->faker->address(),
             'is_active' => $this->faker->boolean(95), // 95% chance of being active
