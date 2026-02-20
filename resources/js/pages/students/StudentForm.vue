@@ -143,7 +143,7 @@ function submit() {
                                 <SelectValue placeholder="Select section" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="">No Section</SelectItem>
+                                <SelectItem value="none">No Section</SelectItem>
                                 <SelectItem
                                     v-for="sec in sections"
                                     :key="sec"

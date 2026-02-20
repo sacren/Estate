@@ -48,8 +48,8 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 const search = ref(props.filters.search ?? '');
-const gradeLevel = ref(props.filters.grade_level ?? '');
-const section = ref(props.filters.section ?? '');
+const gradeLevel = ref(props.filters.grade_level ?? 'all');
+const section = ref(props.filters.section ?? 'all');
 const isActive = ref(props.filters.is_active !== undefined ? String(props.filters.is_active) : 'all');
 
 const debounceTimer = ref<NodeJS.Timeout | null>(null);
@@ -62,8 +62,8 @@ function filterStudents() {
     debounceTimer.value = setTimeout(() => {
         router.get('/students', {
             search: search.value || null,
-            grade_level: gradeLevel.value || null,
-            section: section.value || null,
+            grade_level: gradeLevel.value === 'all' ? null : gradeLevel.value,
+            section: section.value === 'all' ? null : section.value,
             is_active: isActive.value === 'all' ? null : isActive.value === 'true',
         }, {
             preserveState: true,
@@ -126,7 +126,7 @@ const statusLabels: Record<string, string> = {
                                 <SelectValue placeholder="All Grades" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="">All Grades</SelectItem>
+                                <SelectItem value="all">All Grades</SelectItem>
                                 <SelectItem
                                     v-for="level in gradeLevels"
                                     :key="level"
@@ -141,7 +141,7 @@ const statusLabels: Record<string, string> = {
                                 <SelectValue placeholder="All Sections" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="">All Sections</SelectItem>
+                                <SelectItem value="all">All Sections</SelectItem>
                                 <SelectItem
                                     v-for="sec in sections"
                                     :key="sec"

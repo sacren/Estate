@@ -50,16 +50,16 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 const dateFrom = ref(props.filters.date_from);
 const dateTo = ref(props.filters.date_to);
-const gradeLevel = ref(props.filters.grade_level ?? '');
-const section = ref(props.filters.section ?? '');
+const gradeLevel = ref(props.filters.grade_level ?? 'all');
+const section = ref(props.filters.section ?? 'all');
 const studentId = ref(props.filters.student_id ?? '');
 
 function filterReport() {
     router.get(route('attendance.report'), {
         date_from: dateFrom.value || null,
         date_to: dateTo.value || null,
-        grade_level: gradeLevel.value || null,
-        section: section.value || null,
+        grade_level: gradeLevel.value === 'all' ? null : gradeLevel.value,
+        section: section.value === 'all' ? null : section.value,
         student_id: studentId.value || null,
     }, {
         preserveState: true,
@@ -70,8 +70,8 @@ function filterReport() {
 function resetFilters() {
     dateFrom.value = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
     dateTo.value = new Date().toISOString().split('T')[0];
-    gradeLevel.value = '';
-    section.value = '';
+    gradeLevel.value = 'all';
+    section.value = 'all';
     studentId.value = '';
     filterReport();
 }
@@ -135,7 +135,7 @@ function getPercentageColor(percentage: number | null): string {
                                         <SelectValue placeholder="All Grades" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="">All Grades</SelectItem>
+                                        <SelectItem value="all">All Grades</SelectItem>
                                         <SelectItem
                                             v-for="level in gradeLevels"
                                             :key="level"
@@ -153,7 +153,7 @@ function getPercentageColor(percentage: number | null): string {
                                         <SelectValue placeholder="All Sections" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="">All Sections</SelectItem>
+                                        <SelectItem value="all">All Sections</SelectItem>
                                         <SelectItem
                                             v-for="sec in sections"
                                             :key="sec"
